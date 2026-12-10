@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Your results - HealthTrack AI{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Possible conditions</h1>
+  <p class="lead">
+    Based on:
+    {% for symptom in result.recognized_symptoms %}<span class="tag">{{ symptom }}</span>{% endfor %}
+  </p>
+
+  {% if result.ignored_symptoms %}
+  <div class="alert alert-info" role="status">
+    We did not recognise: {{ result.ignored_symptoms | join(", ") }}. They were left out.
+  </div>
+  {% endif %}
+
+  {% if save_error %}
+  <div class="alert alert-error" role="alert"><p class="alert-title">{{ save_error }}</p></div>
+  {% endif %}
+
+  <ol class="results" aria-label="Predicted conditions with confidence scores">
+    {% for item in result.conditions %}
+    <li class="result">
+      <div class="result-head">
+        <span class="result-name">{{ item.condition }}</span>
+        <span class="result-score">{{ item.confidence | pct }}%</span>
+      </div>
+      <progress max="100" value="{{ item.confidence | pct }}" aria-label="Confidence for {{ item.condition }}">{{ item.confidence | pct }}%</progress>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <p class="help">
+    Confidence is the model's estimated probability among the conditions in its mock training
+    data. It is a ranking aid, not a diagnosis. Model: {{ result.model_version }}.
+  </p>
+
+  <div class="actions">
+    <form action="/save" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="symptoms" value="{{ result.recognized_symptoms | join(', ') }}">
+      <button type="submit" class="btn btn-primary">Save these results</button>
+    </form>
+    <a class="btn btn-secondary" href="/">Check different symptoms</a>
+  </div>
+</section>
+{% endblock %}

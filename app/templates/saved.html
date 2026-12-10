@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Saved results - HealthTrack AI{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Saved results</h1>
+
+  {% if load_error %}
+  <div class="alert alert-error" role="alert"><p class="alert-title">{{ load_error }}</p></div>
+  {% endif %}
+
+  {% if highlight_id and items and items[0].id == highlight_id %}
+  <div class="alert alert-success" role="status">Your results were saved.</div>
+  {% endif %}
+
+  {% if not items and not load_error %}
+  <p class="lead">Nothing saved yet. <a href="/">Check your symptoms</a> and choose "Save these results".</p>
+  {% endif %}
+
+  {% for item in items %}
+  <article class="saved{% if item.id == highlight_id %} saved-new{% endif %}">
+    <header class="saved-head">
+      <h2>Result #{{ item.id }}</h2>
+      <time datetime="{{ item.created_at }}">{{ item.created_at.replace("T", " ")[:16] }} UTC</time>
+    </header>
+    <p>
+      {% for symptom in item.symptoms %}<span class="tag">{{ symptom }}</span>{% endfor %}
+    </p>
+    <ol class="saved-list">
+      {% for prediction in item.predictions %}
+      <li><span>{{ prediction.condition }}</span> <strong>{{ prediction.confidence | pct }}%</strong></li>
+      {% endfor %}
+    </ol>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

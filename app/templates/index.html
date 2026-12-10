@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Check your symptoms - HealthTrack AI{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>How are you feeling?</h1>
+  <p class="lead">
+    Enter your symptoms, separated by commas. We will suggest conditions that match them and
+    show how confident the model is. Use this to prepare for a conversation with a healthcare
+    provider, not to replace one.
+  </p>
+
+  {% if error %}
+  <div class="alert alert-error" role="alert" id="form-error">
+    <p class="alert-title">{{ error }}</p>
+    {% if hint %}<p class="alert-hint">{{ hint }}</p>{% endif %}
+  </div>
+  {% endif %}
+
+  <form action="/predict" method="post" novalidate>
+    <label for="symptoms">Your symptoms</label>
+    <textarea id="symptoms" name="symptoms" rows="3"
+              placeholder="e.g. fever, sore throat, headache"
+              aria-describedby="symptoms-help{% if error %} form-error{% endif %}"
+              {% if error %}aria-invalid="true"{% endif %}>{{ symptoms_text }}</textarea>
+    <p id="symptoms-help" class="help">Separate symptoms with commas. Everyday wording is fine.</p>
+
+    {% if suggestions %}
+    <fieldset class="chips">
+      <legend>Or pick from common symptoms</legend>
+      {% for symptom in suggestions %}
+      <button type="button" class="chip" data-symptom="{{ symptom }}" aria-pressed="false">{{ symptom }}</button>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary">Check symptoms</button>
+  </form>
+</section>
+{% endblock %}

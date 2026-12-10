@@ -1,0 +1,372 @@
+{
+  "selected_model": "logistic_regression",
+  "dataset": {
+    "rows": 3080,
+    "conditions": 14,
+    "symptoms": 38,
+    "train_rows": 2464,
+    "augmented_train_rows": 9856,
+    "test_rows": 616
+  },
+  "settings": {
+    "seed": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "augment_copies": 3,
+    "keep_probability": 0.6
+  },
+  "cross_validation": {
+    "multinomial_naive_bayes": {
+      "partial_accuracy_mean": 0.7833,
+      "partial_accuracy_std": 0.0113,
+      "partial_log_loss_mean": 0.5854
+    },
+    "logistic_regression": {
+      "partial_accuracy_mean": 0.7841,
+      "partial_accuracy_std": 0.0075,
+      "partial_log_loss_mean": 0.5789
+    }
+  },
+  "test_complete_reports": {
+    "accuracy": 0.9351,
+    "top_3_accuracy": 0.9951,
+    "macro_f1": 0.9346,
+    "log_loss": 0.1594
+  },
+  "test_partial_reports": {
+    "accuracy": 0.7695,
+    "top_3_accuracy": 0.9594,
+    "macro_f1": 0.7684,
+    "log_loss": 0.5538
+  },
+  "per_class": {
+    "Allergic Rhinitis": {
+      "precision": 0.9762,
+      "recall": 0.9318,
+      "f1": 0.9535,
+      "support": 44
+    },
+    "Anemia": {
+      "precision": 0.9773,
+      "recall": 0.9773,
+      "f1": 0.9773,
+      "support": 44
+    },
+    "Asthma": {
+      "precision": 0.9348,
+      "recall": 0.9773,
+      "f1": 0.9556,
+      "support": 44
+    },
+    "Bronchitis": {
+      "precision": 0.9744,
+      "recall": 0.8636,
+      "f1": 0.9157,
+      "support": 44
+    },
+    "COVID-19": {
+      "precision": 0.9302,
+      "recall": 0.9091,
+      "f1": 0.9195,
+      "support": 44
+    },
+    "Common Cold": {
+      "precision": 0.9333,
+      "recall": 0.9545,
+      "f1": 0.9438,
+      "support": 44
+    },
+    "Food Poisoning": {
+      "precision": 0.7692,
+      "recall": 0.9091,
+      "f1": 0.8333,
+      "support": 44
+    },
+    "Gastroenteritis": {
+      "precision": 0.8889,
+      "recall": 0.7273,
+      "f1": 0.8,
+      "support": 44
+    },
+    "Influenza": {
+      "precision": 0.88,
+      "recall": 1.0,
+      "f1": 0.9362,
+      "support": 44
+    },
+    "Migraine": {
+      "precision": 0.9167,
+      "recall": 1.0,
+      "f1": 0.9565,
+      "support": 44
+    },
+    "Sinusitis": {
+      "precision": 0.9773,
+      "recall": 0.9773,
+      "f1": 0.9773,
+      "support": 44
+    },
+    "Strep Throat": {
+      "precision": 0.9778,
+      "recall": 1.0,
+      "f1": 0.9888,
+      "support": 44
+    },
+    "Tension Headache": {
+      "precision": 1.0,
+      "recall": 0.8636,
+      "f1": 0.9268,
+      "support": 44
+    },
+    "Urinary Tract Infection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 44
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Allergic Rhinitis",
+      "Anemia",
+      "Asthma",
+      "Bronchitis",
+      "COVID-19",
+      "Common Cold",
+      "Food Poisoning",
+      "Gastroenteritis",
+      "Influenza",
+      "Migraine",
+      "Sinusitis",
+      "Strep Throat",
+      "Tension Headache",
+      "Urinary Tract Infection"
+    ],
+    "matrix": [
+      [
+        41,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        43,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        43,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        38,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        42,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        44,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        44,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        43,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        44,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1,
+        38,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        44
+      ]
+    ]
+  }
+}
